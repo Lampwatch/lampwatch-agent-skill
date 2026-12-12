@@ -1,0 +1,16 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "lampwatch",
+  "description": "Lampwatch tools for coding agents: set up monitors for your app's critical journeys.",
+  "owner": {
+    "name": "Lampwatch",
+    "url": "https://app.lampwatch.com"
+  },
+  "plugins": [
+    {
+      "name": "lampwatch",
+      "source": "./",
+      "description": "Set up Lampwatch monitors for your app's critical journeys from your coding agent"
+    }
+  ]
+}

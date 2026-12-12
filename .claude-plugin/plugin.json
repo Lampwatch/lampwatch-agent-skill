@@ -1,0 +1,12 @@
+{
+  "name": "lampwatch",
+  "description": "Set up Lampwatch monitors for the journeys that matter in the app you're building: sign-up, sign-in, checkout. Your agent finds them in the code, Lampwatch walks and tests them, and you publish.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Lampwatch",
+    "url": "https://app.lampwatch.com/docs/agents"
+  },
+  "homepage": "https://app.lampwatch.com/docs/agents",
+  "repository": "https://github.com/Lampwatch/lampwatch-agent-skill",
+  "license": "MIT"
+}
