@@ -37,7 +37,10 @@ claude mcp add --transport http lampwatch https://app.lampwatch.com/mcp --header
 
 Connect the MCP server as [the docs](https://app.lampwatch.com/docs/agents#connect) describe, then:
 
-- **Cursor:** add [`cursor-rules.md`](cursor-rules.md) as a project rule.
+- **Cursor:** copy [`cursor/lampwatch.mdc`](cursor/lampwatch.mdc) into your project's `.cursor/rules/`
+  (it must keep the `.mdc` extension; Cursor ignores a plain `.md` there), and copy
+  [`cursor/mcp.json`](cursor/mcp.json) to `.cursor/mcp.json`, or merge its `lampwatch` entry into yours.
+  It reads the key as `${env:LAMPWATCH_API_KEY}` from your shell environment.
 - **Anything that reads `AGENTS.md`** (Codex and others): paste
   [`AGENTS.snippet.md`](AGENTS.snippet.md) into your project's `AGENTS.md`.
 
@@ -59,7 +62,8 @@ Everything the agent does shows in your Lampwatch activity as you, "via API key"
 | --- | --- |
 | `skills/lampwatch/SKILL.md` | The Claude Code skill |
 | `.mcp.json` | The MCP server the plugin connects |
-| `cursor-rules.md` | The same instructions as a Cursor rule |
+| `cursor/lampwatch.mdc` | The same instructions as a Cursor project rule |
+| `cursor/mcp.json` | The MCP server in Cursor's `.cursor/mcp.json` form |
 | `AGENTS.snippet.md` | The same instructions for `AGENTS.md` |
 
 All three instruction files carry the same steps; change them together.

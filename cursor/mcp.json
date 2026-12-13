@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lampwatch": {
+      "url": "https://app.lampwatch.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:LAMPWATCH_API_KEY}"
+      }
+    }
+  }
+}

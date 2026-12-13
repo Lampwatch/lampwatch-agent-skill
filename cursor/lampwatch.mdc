@@ -1,5 +1,7 @@
-<!-- Lampwatch rules for Cursor and other agents that read project rules. Add this file as a
-project rule, and connect the Lampwatch MCP server: https://app.lampwatch.com/docs/agents -->
+---
+description: "Set up Lampwatch monitors for the app's critical journeys through the lampwatch_* MCP tools. Use when the person asks to monitor, watch or set up Lampwatch for sign-up, sign-in, checkout or another journey."
+alwaysApply: false
+---
 
 # Setting up Lampwatch monitors
 
