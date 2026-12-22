@@ -11,10 +11,17 @@ moment one stops ending where it should. You set monitors up for the person thro
 
 ## 1. Check the connection
 
-Call `lampwatch_workspace`. Tell the person which workspace and API key you are connected to and
-confirm it is the one they mean. If the tools are missing or the call fails, stop and point them
-to https://app.lampwatch.com/docs/agents: they need an API key from the Team page in
-`LAMPWATCH_API_KEY`, and the Lampwatch MCP server connected.
+Call `lampwatch_workspace`. Tell the person which workspace you are connected to, and as whom,
+and confirm it is the one they mean.
+
+- **If the server asks them to sign in**, tell the person and wait. Their tool opens a browser tab
+  on app.lampwatch.com where they sign in or sign up and allow it (in Claude Code, `/mcp` shows
+  the Lampwatch server and starts the sign-in if it did not open). Never ask for a password or a
+  token in the chat. Call `lampwatch_workspace` again once they say it is done.
+- **If the tools are missing**, stop and point them to https://app.lampwatch.com/docs/agents to
+  connect the Lampwatch MCP server.
+- **For CI and scripts**, where no one can sign in through a browser, an API key from the Team
+  page in `LAMPWATCH_API_KEY` works instead; this plugin sends it when the variable is set.
 
 ## 2. Find where the app runs
 
@@ -69,4 +76,6 @@ Offer, and do only on a yes:
 - adding a short "Monitoring" section to the project's `AGENTS.md` or `CLAUDE.md` that names
   the monitors and links to them, so the next agent knows they exist.
 
-When a monitor fails later, `lampwatch_monitor_runs` explains why, with a screenshot and video.
+When a monitor fails later, `/lampwatch:failures` (or `lampwatch_monitor_runs` with
+`status: "failed"`, then `lampwatch_diagnose_run`) explains why, with a screenshot and video.
+`/lampwatch:status` shows every monitor at a glance.
