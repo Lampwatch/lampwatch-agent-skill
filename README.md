@@ -7,16 +7,7 @@ success looks like and tests it. You decide what goes live.
 
 > "Set up Lampwatch monitors for sign-up and login on staging."
 
-## 1. Get an API key
-
-In Lampwatch, open **Team → API keys** and create a key with the `read`, `sites:write` and
-`monitors:write` scopes. Put it in your environment, never in a file you commit:
-
-```bash
-export LAMPWATCH_API_KEY=lw_live_…
-```
-
-## 2. Install
+## Install
 
 ### Claude Code
 
@@ -25,22 +16,47 @@ export LAMPWATCH_API_KEY=lw_live_…
 /plugin install lampwatch@lampwatch
 ```
 
-This adds the `lampwatch` skill and connects the Lampwatch MCP server
-(`https://app.lampwatch.com/mcp`, authenticated with `LAMPWATCH_API_KEY`). To connect the server
-on its own instead:
+This adds the `lampwatch` skill, three commands and the Lampwatch MCP server
+(`https://app.lampwatch.com/mcp`). The first time the server is used, Claude Code opens a browser
+tab where you sign in to Lampwatch (or sign up) and allow it; `/mcp` starts it again if needed.
+To connect the server on its own instead:
 
 ```bash
-claude mcp add --transport http lampwatch https://app.lampwatch.com/mcp --header "Authorization: Bearer $LAMPWATCH_API_KEY"
+claude mcp add --transport http lampwatch https://app.lampwatch.com/mcp
 ```
+
+Then ask: "Set up Lampwatch monitors for this project", or use the commands:
+
+| Command | Does |
+| --- | --- |
+| `/lampwatch:setup` | Finds the journeys worth watching, sets each up as a tested draft, asks before publishing |
+| `/lampwatch:status` | Every monitor, its last run, what is failing, credits left |
+| `/lampwatch:failures` | Why a monitor fails: the step, console errors, screenshot, and whether the site or the page changed |
+
+### With an API key (CI and scripts)
+
+Where no one can sign in through a browser, create a key in Lampwatch under **Team → API keys**
+with the `read`, `sites:write` and `monitors:write` scopes, and put it in your environment, never
+in a file you commit:
+
+```bash
+export LAMPWATCH_API_KEY=lw_live_…
+```
+
+The plugin's `.mcp.json` sends `Authorization: Bearer ${LAMPWATCH_API_KEY:-}`: the key when the
+variable is set, and an empty bearer otherwise, which the server answers like no header at all
+(a sign-in prompt). The header stays until we have confirmed how Claude Code signs in to a server
+that also has a configured header; it may be removed then.
 
 ### Cursor, Codex and other agents
 
-Connect the MCP server as [the docs](https://app.lampwatch.com/docs/agents#connect) describe, then:
+Connect the MCP server as [the docs](https://app.lampwatch.com/docs/agents#connect) describe (your tool asks you to sign in in the browser), then:
 
 - **Cursor:** copy [`cursor/lampwatch.mdc`](cursor/lampwatch.mdc) into your project's `.cursor/rules/`
   (it must keep the `.mdc` extension; Cursor ignores a plain `.md` there), and copy
   [`cursor/mcp.json`](cursor/mcp.json) to `.cursor/mcp.json`, or merge its `lampwatch` entry into yours.
-  It reads the key as `${env:LAMPWATCH_API_KEY}` from your shell environment.
+  That file reads an API key as `${env:LAMPWATCH_API_KEY}` from your shell environment; to sign
+  in through the browser instead, drop its `headers`.
 - **Anything that reads `AGENTS.md`** (Codex and others): paste
   [`AGENTS.snippet.md`](AGENTS.snippet.md) into your project's `AGENTS.md`.
 
@@ -54,13 +70,15 @@ Connect the MCP server as [the docs](https://app.lampwatch.com/docs/agents#conne
 - **Credentials.** The agent passes test accounts only, in their own field. Lampwatch stores them
   encrypted and never logs them.
 
-Everything the agent does shows in your Lampwatch activity as you, "via API key", with the key's name.
+Everything the agent does shows in your Lampwatch activity as you, with the tool you signed in from
+or the API key's name.
 
 ## Files
 
 | File | For |
 | --- | --- |
 | `skills/lampwatch/SKILL.md` | The Claude Code skill |
+| `commands/*.md` | `/lampwatch:setup`, `/lampwatch:status`, `/lampwatch:failures` |
 | `.mcp.json` | The MCP server the plugin connects |
 | `cursor/lampwatch.mdc` | The same instructions as a Cursor project rule |
 | `cursor/mcp.json` | The MCP server in Cursor's `.cursor/mcp.json` form |
