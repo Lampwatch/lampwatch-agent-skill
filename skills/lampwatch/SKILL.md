@@ -20,8 +20,13 @@ and confirm it is the one they mean.
   token in the chat. Call `lampwatch_workspace` again once they say it is done.
 - **If the tools are missing**, stop and point them to https://app.lampwatch.com/docs/agents to
   connect the Lampwatch MCP server.
-- **For CI and scripts**, where no one can sign in through a browser, an API key from the Team
-  page in `LAMPWATCH_API_KEY` works instead; this plugin sends it when the variable is set.
+- **If the server refuses the connection and no sign-in ever opens**, Lampwatch's sign-in for
+  coding tools is not switched on yet: say so, and point to https://app.lampwatch.com/docs/agents
+  for the API-key setup.
+- **For CI and scripts**, where no one can sign in through a browser, use an API key from the Team
+  page instead: connect the server with `claude mcp add --transport http lampwatch
+  https://app.lampwatch.com/mcp --header "Authorization: Bearer $LAMPWATCH_API_KEY"` or a project
+  `.mcp.json` with that header, not through this plugin, which signs in through the browser.
 
 ## 2. Find where the app runs
 

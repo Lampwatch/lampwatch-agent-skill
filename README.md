@@ -19,6 +19,11 @@ success looks like and tests it. You decide what goes live.
 This adds the `lampwatch` skill, three commands and the Lampwatch MCP server
 (`https://app.lampwatch.com/mcp`). The first time the server is used, Claude Code opens a browser
 tab where you sign in to Lampwatch (or sign up) and allow it; `/mcp` starts it again if needed.
+
+> **Needs Lampwatch's sign-in for coding tools (OAuth).** Until that is switched on at
+> app.lampwatch.com, the server refuses the plugin's connection without offering a sign-in; use the
+> API-key setup below instead.
+
 To connect the server on its own instead:
 
 ```bash
@@ -43,10 +48,13 @@ in a file you commit:
 export LAMPWATCH_API_KEY=lw_live_…
 ```
 
-The plugin's `.mcp.json` sends `Authorization: Bearer ${LAMPWATCH_API_KEY:-}`: the key when the
-variable is set, and an empty bearer otherwise, which the server answers like no header at all
-(a sign-in prompt). The header stays until we have confirmed how Claude Code signs in to a server
-that also has a configured header; it may be removed then.
+Then connect the server with the key, instead of installing the plugin (the plugin signs in
+through the browser, and Claude Code does not fall back to that sign-in when a configured
+`Authorization` header is refused, so the plugin carries no header):
+
+```bash
+claude mcp add --transport http lampwatch https://app.lampwatch.com/mcp --header "Authorization: Bearer $LAMPWATCH_API_KEY"
+```
 
 ### Cursor, Codex and other agents
 
@@ -79,7 +87,7 @@ or the API key's name.
 | --- | --- |
 | `skills/lampwatch/SKILL.md` | The Claude Code skill |
 | `commands/*.md` | `/lampwatch:setup`, `/lampwatch:status`, `/lampwatch:failures` |
-| `.mcp.json` | The MCP server the plugin connects |
+| `.mcp.json` | The MCP server the plugin connects (signs in through the browser, no key) |
 | `cursor/lampwatch.mdc` | The same instructions as a Cursor project rule |
 | `cursor/mcp.json` | The MCP server in Cursor's `.cursor/mcp.json` form |
 | `AGENTS.snippet.md` | The same instructions for `AGENTS.md` |

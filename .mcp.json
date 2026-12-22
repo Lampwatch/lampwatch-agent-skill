@@ -2,10 +2,7 @@
   "mcpServers": {
     "lampwatch": {
       "type": "http",
-      "url": "https://app.lampwatch.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${LAMPWATCH_API_KEY:-}"
-      }
+      "url": "https://app.lampwatch.com/mcp"
     }
   }
 }
