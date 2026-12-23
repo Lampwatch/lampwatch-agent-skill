@@ -1,7 +1,7 @@
 {
   "name": "lampwatch",
   "description": "Set up Lampwatch monitors for the journeys that matter in the app you're building: sign-up, sign-in, checkout. Your agent finds them in the code, Lampwatch walks and tests them, and you publish.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Lampwatch",
     "url": "https://app.lampwatch.com/docs/agents"

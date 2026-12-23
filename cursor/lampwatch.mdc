@@ -27,8 +27,9 @@ and confirm it is the one they mean.
 Lampwatch walks a public address, never localhost. Look for it in `vercel.json`, `fly.toml`,
 `wrangler.toml` or `wrangler.jsonc`, `netlify.toml`, `.env*` values whose names end in `_URL`, and
 the README. Prefer a staging host. If you only find production, say so and ask before using it.
-Check `lampwatch_list_sites` for a site with that address; add it with `lampwatch_add_site` only if
-it is not there.
+A site is an origin, scheme and host only (`https://staging.example.com`), never a URL with a
+path: the page a journey starts on goes in its goal. Check `lampwatch_list_sites` for a site with
+that origin; add it with `lampwatch_add_site` only if it is not there.
 
 ## 3. Propose journeys from the code
 
@@ -37,8 +38,14 @@ cart, onboarding, waitlist, contact, subscribe or reset; forms with a password f
 the person built in this session. Show the list, one line each, in the words a person would use
 ("Sign up with a new account and reach the welcome page"). Let the person trim it before you go on.
 
+Propose no more journeys than the plan allows: `lampwatch_workspace` gives its limits (the Free
+plan: 2 live monitors and 3 described journeys). Tell the person that is the cap, and let them
+choose which to keep.
+
 A good journey goal is one journey, in the imperative, naming the end state a person would see,
-under 600 characters. Never put a password or other secret in the goal.
+under 600 characters. Never put a password or other secret in the goal. Prefer journeys that take
+an action and end on what it shows ("Open the Pricing section and see the plan cards") over "open
+the page and see X": a journey that only looks at a page gets no success check.
 
 ## 4. Credentials
 
@@ -63,6 +70,15 @@ as a draft and tests it; it never publishes.
 - If it stops for a choice of what proves success, show the options and ask; then call
   `lampwatch_confirm_success` and `lampwatch_create_monitor`, and poll `lampwatch_test_status`.
 - If it refuses or fails, relay its words to the person exactly as they are.
+- If the journey gives up or finds no success check, do not describe it again: tell the person what
+  Lampwatch saw and ask what the journey should end on, or change the goal to one action and what
+  the page shows afterwards (which is what "This journey only looks at a page" asks for). Only a
+  journey that produced a success check counts against the plan. The same goal again within 10
+  minutes is refused; pass `retry: true` only after the person agreed to try it again.
+- If the test fails, `lampwatch_test_status` says what it means and the step it most likely failed
+  on, and `lampwatch_diagnose_run` takes its test run id. "The page changed while Lampwatch was
+  reading the starting state for the check, so this test could not be judged." means run the test
+  again; if it fails the same way every time, end the journey one step earlier.
 - When the test passes, show the check it will make and how often it will run, and ask: "Publish
   it? It runs on a schedule and uses credits." Only on a yes, call `lampwatch_activate_monitor`.
   If it answers with a projected overage, only the workspace owner may accept it: relay it and wait.
